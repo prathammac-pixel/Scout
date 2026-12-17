@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scout — AI Competitor Research</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="/" class="brand" aria-label="Scout home">
+      <span class="brand-icon">✳</span>
+      <span>scout<span class="brand-dot">.</span></span>
+    </a>
+    <div class="topbar-right">
+      <span class="status-dot"></span>
+      <span>AI Research Assistant</span>
+      <a class="return-link" href="/">Back to Scout</a>
+    </div>
+  </header>
+
+  <main class="page">
+
+
+    <section class="ai-workspace" id="research">
+      <div class="workspace-heading">
+        <div>
+          <span class="workspace-label">SCOUT AI WORKSPACE</span>
+          <h2>What would you like to research?</h2>
+        </div>
+        <span class="ai-badge">✦ AI POWERED</span>
+      </div>
+
+      <form id="briefForm" autocomplete="off">
+
+        <div class="prompt-box">
+          <div class="prompt-label">
+            <span class="prompt-icon">✦</span>
+            <span>YOUR RESEARCH PROMPT</span>
+          </div>
+
+          <textarea
+            id="business"
+            required
+            rows="4"
+            placeholder="Describe your business idea...&#10;&#10;Example: I want to launch a healthy meal delivery service for working professionals. Help me understand the competition, pricing strategies, customer preferences and market opportunities."
+          ></textarea>
+
+          <div class="prompt-footer">
+            <span>✧ Be as descriptive as you like. Scout will do the research.</span>
+            <span class="prompt-ai">AI READY</span>
+          </div>
+        </div>
+
+        <div class="details-heading">
+          <h3>Let's personalise your research</h3>
+          <p>Add a few details to make your results more accurate.</p>
+        </div>
+
+        <div class="details-grid">
+          <label class="field">
+            <span class="field-title">Launch location</span>
+            <span class="field-subtitle">Where are you planning to launch?</span>
+            <input id="city" required placeholder="e.g. Pune, Mumbai, Bangalore">
+          </label>
+
+          <label class="field">
+            <span class="field-title">Competitors</span>
+            <span class="field-subtitle">Enter up to 5 competitors, one per line.</span>
+            <textarea id="competitors" rows="4" required placeholder="Competitor 1&#10;Competitor 2&#10;Competitor 3"></textarea>
+          </label>
+        </div>
+
+        <fieldset class="research-options">
+          <legend>What should Scout investigate?</legend>
+          <p>Select the areas you want in your research.</p>
+
+          <div class="option-grid">
+            <label class="option-card">
+              <input type="checkbox" value="pricing" checked>
+              <span class="option-icon">₹</span>
+              <span><b>Pricing</b><small>Compare competitor pricing</small></span>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="features" checked>
+              <span class="option-icon">✧</span>
+              <span><b>Features</b><small>Products and services</small></span>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="sentiment" checked>
+              <span class="option-icon">♡</span>
+              <span><b>Customer sentiment</b><small>Reviews and feedback</small></span>
+            </label>
+
+            <label class="option-card">
+              <input type="checkbox" value="gaps" checked>
+              <span class="option-icon">⌕</span>
+              <span><b>Market gaps</b><small>Find untapped opportunities</small></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <button id="runBtn" type="submit">
+          <span>✦</span> Start AI Research <span class="button-arrow">→</span>
+        </button>
+
+        <p class="privacy-note">
+          ✧ Scout verifies research claims against live search results before analysis.
+        </p>
+      </form>
+    </section>
+
+
+    <section class="results-section">
+      <div class="results-heading">
+        <div>
+          <span class="workspace-label">YOUR INTELLIGENCE REPORT</span>
+          <h2 id="deskTitle">Research results</h2>
+        </div>
+        <span class="report-badge">SCOUT REPORT</span>
+      </div>
+
+      <ol class="pipeline" aria-label="Research progress">
+        <li data-stage="collect"><b>Collect</b><span>Find sourced claims</span></li>
+        <li data-stage="verify"><b>Verify</b><span>Check every claim</span></li>
+        <li data-stage="analyse"><b>Analyse</b><span>Facts vs inferences</span></li>
+        <li data-stage="advise"><b>Advise</b><span>Decisions + limits</span></li>
+      </ol>
+
+      <div id="error" class="error" role="alert" hidden></div>
+
+      <section id="empty" class="empty">
+        <div class="empty-icon">✦</div>
+        <h3>Your research report will appear here.</h3>
+        <p>Enter your business details above and start your first AI-powered competitor analysis.</p>
+      </section>
+
+      <div id="results" hidden>
+        <nav class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-tab="table">Comparison</button>
+          <button role="tab" aria-selected="false" data-tab="analysis">Analysis</button>
+          <button role="tab" aria-selected="false" data-tab="advice">Recommendations</button>
+          <button role="tab" aria-selected="false" data-tab="log">Verification log</button>
+        </nav>
+
+        <section id="tab-table" class="panel"></section>
+        <section id="tab-analysis" class="panel" hidden></section>
+        <section id="tab-advice" class="panel" hidden></section>
+        <section id="tab-log" class="panel" hidden></section>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <a href="/" class="brand footer-brand" aria-label="Scout home">
+      <span class="brand-icon">✳</span> scout.
+    </a>
+    <p>Research smarter. Compete better.</p>
+    <span>© 2026 Scout AI</span>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
